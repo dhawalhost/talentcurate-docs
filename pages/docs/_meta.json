@@ -1,5 +1,13 @@
 {
-  "index": "Introduction",
+  "index": "Home",
   "getting-started": "Getting Started",
-  "guides": "Guides"
+  "features": "Features",
+  "architecture": "Architecture",
+  "user-guides": "User Guides",
+  "admin": "Admin Guide",
+  "developer": "Developer Guide",
+  "guides": {
+    "title": "Guides",
+    "display": "hidden"
+  }
 }

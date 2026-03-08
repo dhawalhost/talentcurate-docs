@@ -1,0 +1,40 @@
+# Configuration Reference
+
+TalentCurate is configured primarily through environment variables in the `.env` file.
+
+## Essential Configuration
+
+| Variable | Description | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | **Required**. Your Google Gemini API key for AI analysis. | None |
+| `ADMIN_EMAIL` | Initial admin account email. | `admin@talentcurate.com` |
+| `ADMIN_PASSWORD` | Initial admin account password. | `admin123` |
+
+## API Gateway
+
+| Variable | Description | Default |
+|---|---|---|
+| `PORT` | Port the API gateway listens on. | `8080` |
+| `DB_URL` | PostgreSQL connection string. | `postgres://...` |
+| `NATS_URL` | NATS connection string. | `nats://nats:4222` |
+| `JWT_SECRET` | Secret key for signing tokens. | `supersecret` |
+
+## LiveKit & Media
+
+| Variable | Description | Default |
+|---|---|---|
+| `LIVEKIT_URL` | URL of the LiveKit server. | `http://livekit:7880` |
+| `LIVEKIT_API_KEY` | API key for LiveKit. | `devkey` |
+| `LIVEKIT_API_SECRET` | API secret for LiveKit. | `secret` |
+| `S3_ENDPOINT` | MinIO/S3 endpoint. | `minio:9000` |
+| `S3_BUCKET` | Bucket name for recordings. | `recordings` |
+
+## Code execution
+
+| Variable | Description | Default |
+|---|---|---|
+| `MAX_EXECUTION_TIME` | Max time code can run (seconds). | `10` |
+| `MAX_MEMORY_MB` | Max memory per execution (MB). | `128` |
+
+> [!IMPORTANT]
+> Change the `JWT_SECRET`, `LIVEKIT_API_SECRET`, and `ADMIN_PASSWORD` before deploying to a public-facing server.

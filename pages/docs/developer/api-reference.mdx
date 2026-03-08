@@ -1,0 +1,32 @@
+# API Reference
+
+TalentCurate provides a RESTful API for session management and integration. All requests should be made to `/api/v1`.
+
+## Authentication
+
+Most endpoints require a JWT token in the `Authorization` header:
+`Authorization: Bearer <your_token>`
+
+## Key Endpoints
+
+### Sessions
+- `GET /sessions`: List all sessions for the user.
+- `POST /sessions`: Create a new interview session.
+- `GET /sessions/{id}`: Get details for a specific session.
+- `PUT /sessions/{id}/feedback`: Submit feedback for a session.
+
+### Questions
+- `GET /questions`: List and search questions.
+- `POST /questions`: Create a new question.
+- `GET /questions/{id}`: Get a single question.
+
+### Admins
+- `GET /users`: List all users (Admin only).
+- `POST /users`: Create a new user (Admin only).
+
+## WebSockets
+
+Real-time collaboration is handled via a WebSocket at:
+`ws://<domain>/api/v1/sessions/{id}/join`
+
+The WebSocket protocol handles both Yjs updates and internal message types for state transitions.

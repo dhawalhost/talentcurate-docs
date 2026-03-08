@@ -1,0 +1,47 @@
+# Architecture
+
+TalentCurate is built as a modular system designed for scalability, security, and low-latency interaction.
+
+## System Overview
+
+The following diagram illustrates the high-level architecture of TalentCurate:
+
+![Architecture Diagram](/placeholder-architecture.png)
+
+## Core Components
+
+### 1. API Gateway (Go)
+The central nervous system of the application. It handles:
+- **Authentication & Authorization**: JWT-based session management.
+- **Resource Management**: Sessions, Questions, Templates, and Users.
+- **AI Integration**: Orchestrates calls to the Gemini API for real-time and post-interview analysis.
+- **WebSocket Hub**: Manages real-time data flow between participants and services.
+
+### 2. Real-time Synchronization (Yjs)
+Collaborative editing is powered by Yjs, a high-performance CRDT (Conflict-free Replicated Data Type) framework. This ensures that:
+- Edits are synchronized with Google Docs-like smoothness.
+- Users can see each other's cursors and selections in real-time.
+- State is preserved even during intermittent network issues.
+
+### 3. Code Execution Worker
+A specialized service responsible for running candidate code safely:
+- **NATS JetStream**: Communicates with the API Gateway via an asynchronous message queue.
+- **Docker-in-Docker**: Executes code within ephemeral, isolated Linux containers.
+- **Language Runtimes**: Every supported language has a pre-built execution environment.
+
+### 4. Media Layer (LiveKit)
+All video conferencing and recording is handled by the LiveKit stack:
+- **SFU Architecture**: Ensures high performance even with multiple participants.
+- **Egress Service**: Handles the complex task of recording live WebRTC streams into MP4 files.
+- **MinIO Storage**: Stores recordings and other assets in a self-hosted, S3-compatible object store.
+
+### 5. Frontend (React)
+A modern Single Page Application (SPA) built with:
+- **Vite & TypeScript**: For a fast development experience and type safety.
+- **Framer Motion**: For smooth UI transitions and micro-animations.
+- **Tailwind CSS**: For consistent, responsive styling.
+
+## Data Persistence
+- **PostgreSQL**: The primary database for all relational data (users, questions, sessions).
+- **Redis**: Used by LiveKit for managing WebRTC session state.
+- **NATS**: Provides persistence for the code execution job queue.

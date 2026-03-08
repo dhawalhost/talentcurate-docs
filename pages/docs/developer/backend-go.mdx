@@ -1,0 +1,41 @@
+# Backend Developer Guide
+
+TalentCurate's backend is a high-performance HTTP and WebSocket server written in Go.
+
+## Technologies
+
+- **Language**: Go 1.25+
+- **Router**: Gorilla Mux
+- **Database**: PostgreSQL (pgx)
+- **Real-time**: Gorilla WebSocket & Yjs
+- **Messaging**: NATS JetStream
+
+## Project Structure
+
+- `cmd/api`: Entry point for the main backend service.
+- `internal/auth`: Handles JWT-based authentication and user registration.
+- `internal/collaboration`: Manages the WebSocket hub and Yjs CRDT synchronization.
+- `internal/execution`: Models for code execution requests and results.
+- `internal/gateway`: Middleware and high-level routing.
+- `internal/session`: Contains the core logic for interview sessions, AI analysis integration, and recording triggers.
+
+## Key Concepts
+
+### WebSocket Hub
+The `Hub` in `internal/collaboration` is responsible for broadcasting messages to all participants in an interview room. It handles the low-level message routing and connection lifecycle.
+
+### Session Lifecycle
+The `session` package manages the state machine of an interview—starting, stopping, transitioning between questions, and final feedback submission.
+
+### AI Integration
+The backend communicates with the Gemini API to analyze candidate code and generate summaries. This happens asynchronously to avoid blocking the interview flow.
+
+## Running in Development
+
+To run the backend outside of Docker:
+1. Ensure PostgreSQL, Redis, and NATS are running locally.
+2. Set the necessary environment variables (refer to `.env.example`).
+3. Run:
+   ```bash
+   go run cmd/api/main.go
+   ```

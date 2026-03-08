@@ -1,0 +1,41 @@
+# Frontend Developer Guide
+
+The TalentCurate frontend is a modern React application built for performance and a premium user experience.
+
+## Technologies
+
+- **Framework**: React 18
+- **Language**: TypeScript
+- **Tooling**: Vite
+- **Styling**: Tailwind CSS & Vanilla CSS
+- **Animations**: Framer Motion
+- **Editor**: Monaco Editor
+
+## Project Structure (within `frontend/src`)
+
+- `components/`: Reusable UI components (Editor, Video, Sidebar, etc.).
+- `pages/`: Top-level page components (InterviewRoom, Dashboard, Admin).
+- `lib/`: Services for API interaction, WebSocket management, and Yjs binding.
+- `hooks/`: Custom React hooks for shared logic.
+- `context/`: React Contexts for global state (Auth, Session).
+
+## Key Components
+
+### `EditorWorkspace`
+The heart of the technical interview. It wraps the Monaco editor and handles the binding to the Yjs shared document.
+
+### `VideoSidebar`
+Manages the LiveKit video streams and participant UI.
+
+### `InterviewRoom`
+The top-level component that dynamically renders different sub-components based on the `sessionType` (Technical, Behavioral, etc.).
+
+## Development Workflow
+
+To start the frontend dev server with hot reload:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+The application will be available at `http://localhost:5173`.

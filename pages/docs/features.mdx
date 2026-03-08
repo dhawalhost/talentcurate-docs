@@ -1,0 +1,44 @@
+# Features
+
+TalentCurate is designed to handle the complexity of modern hiring by providing specialized tools for different interview formats.
+
+## 🎯 Adaptive Interview Room
+
+The core of TalentCurate is the **Adaptive Room**. Rather than forcing every interview into a code editor, the UI reconfigures itself based on the interview type:
+
+- **Technical Interviews**: Features a high-performance Monaco code editor with Yjs-powered real-time synchronization, integrated terminal, and sandboxed execution.
+- **Behavioral Interviews**: Swaps the code editor for a structured notes panel, allowing interviewers to focus on the STAR method and qualitative assessment.
+- **System Design**: (Coming Soon) Integrated collaborative whiteboarding.
+
+## 💻 Sandboxed Code Execution
+
+TalentCurate provides a secure, isolated environment for running candidate code:
+
+- **Instant Execution**: Pre-warmed Docker containers eliminate cold start times.
+- **Multi-language Support**: Python, JavaScript, Go, and C++ are supported out of the box.
+- **Resource Limits**: Strict memory and CPU limits ensure stability and security.
+- **Real-time Streaming**: Output is streamed back to the interview room via WebSockets for a seamless experience.
+
+## 🤖 AI-Powered Analysis
+
+Leveraging Google's Gemini API, TalentCurate provides deep insights into candidate performance:
+
+- **Real-time Feedback**: Get AI insights on code quality and approach during the session.
+- **Automated Summaries**: After the interview, receive a comprehensive summary that combines technical depth, communication skills, and behavioral traits.
+- **Interviewer Prep**: AI-assisted preparation tools help interviewers get ready for each unique candidate.
+
+## 📹 Embedded Video & Recording
+
+No more external Zoom or Teams links. TalentCurate includes high-quality video conferencing:
+
+- **Built-in WebRTC**: Powered by LiveKit for low-latency, high-quality video and audio.
+- **Automatic Recording**: Sessions can be automatically recorded and stored in private S3-compatible storage (MinIO).
+- **Secure Playback**: Recordings are accessible only to authorized HR and Admin users via presigned URLs.
+
+## 📊 Structured Feedback & Rubrics
+
+Move beyond simple "hire" or "no hire" decisions with customizable 8-dimension rubrics:
+
+- **Technical Rubrics**: Evaluate Algorithms, Code Quality, Communication, and System Design.
+- **Behavioral Rubrics**: Assess Leadership, Problem Solving, Culture Fit, and Domain Knowledge.
+- **Collaborative Review**: Team members can see and discuss feedback directly within the platform.

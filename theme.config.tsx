@@ -2,27 +2,27 @@ import React from 'react'
 import { DocsThemeConfig } from 'nextra-theme-docs'
 
 const config: DocsThemeConfig = {
-    logo: <span>Nextra Documentation Template</span>,
+    logo: <span style={{ fontWeight: 800 }}>TalentCurate</span>,
     project: {
-        link: 'https://github.com/shuding/nextra-docs-template',
+        link: 'https://github.com/dhawalhost/talentcurate',
     },
     chat: {
-        link: 'https://discord.com',
+        link: 'https://talentcurate.com',
     },
-    docsRepositoryBase: 'https://github.com/shuding/nextra-docs-template',
+    docsRepositoryBase: 'https://github.com/dhawalhost/talentcurate-docs',
     footer: {
-        text: 'Nextra Docs Template',
+        text: `© ${new Date().getFullYear()} TalentCurate`,
     },
     useNextSeoProps() {
         return {
-            titleTemplate: '%s – Nextra',
+            titleTemplate: '%s – TalentCurate',
         }
     },
     head: (
         <>
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <meta property="og:title" content="Nextra Documentation Template" />
-            <meta property="og:description" content="A reusable documentation template built with Nextra." />
+            <meta property="og:title" content="TalentCurate Documentation" />
+            <meta property="og:description" content="Official documentation for TalentCurate - The intelligent interview platform." />
         </>
     ),
     sidebar: {

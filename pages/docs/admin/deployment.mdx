@@ -1,0 +1,48 @@
+# Deployment Guide
+
+TalentCurate is designed for self-hosting using Docker Compose. This ensures you have full control over your data and infrastructure.
+
+## Prerequisites
+
+- **Docker**: Version 20.10+
+- **Docker Compose**: Version 2.0+
+- **Hardware**: At least 4GB RAM and 2 CPUs are recommended for a smooth experience.
+
+## Quick Start
+
+1. **Clone the Repository**:
+   ```bash
+   git clone https://github.com/dhawalhost/talentcurate.git
+   cd talentcurate
+   ```
+
+2. **Configure Environment**:
+   Create a `.env` file in the root directory. At a minimum, you need a Gemini API key.
+   ```bash
+   echo "GEMINI_API_KEY=your_key_here" > .env
+   ```
+
+3. **Start the System**:
+   ```bash
+   docker compose up -d
+   ```
+
+## Infrastructure Components
+
+When you run `docker compose up`, the following services are started:
+
+- **Frontend**: React application served on port 8085.
+- **API Gateway**: Go backend on port 8080.
+- **PostgreSQL**: Primary database.
+- **LiveKit**: WebRTC video server.
+- **MinIO**: S3-compatible storage for recordings.
+- **NATS**: Message queue for code execution.
+- **Code Runner**: Worker service for sandboxed code.
+
+## SSL and Production Considerations
+
+For production deployments, we recommend:
+- Placing a reverse proxy (like Nginx, Traefik, or Caddy) in front of the services.
+- Enabling HTTPS for all communication.
+- Using externally managed PostgreSQL and Redis for better durability.
+- Configuring a proper backup strategy for the PostgreSQL database and MinIO storage.
